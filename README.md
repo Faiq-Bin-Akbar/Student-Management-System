@@ -458,15 +458,15 @@ student-result-management-system/
 
 ### Admin Dashboard
 
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](screenshots/admin-dashboard.PNG)
 
 ### Student Management
 
-![Student Management](screenshots/student-management.png)
+![Student Management](screenshots/student-management.PNG)
 
 ### Result Card
 
-![Result Card](screenshots/result-card.png)
+![Result Card](screenshots/result-card.PNG)
 
 ---
 
