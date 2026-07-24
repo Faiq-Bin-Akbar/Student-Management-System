@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Manage Teachers
+{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="/admin" class="btn btn-outline-light btn-back">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+  </a>
+</div>
+
+<h2 class="mb-4">
+  <i class="bi bi-person-badge-fill"></i>
+  Manage Teachers
+</h2>
+
+<div class="card bg-secondary shadow border-0">
+  <div class="card-body">
+    <form method="POST">
+      <div class="row">
+        <div class="col-md-5">
+          <input type="text" name="username" class="form-control" placeholder="Teacher Username" required />
+        </div>
+        <div class="col-md-5">
+          <input type="password" name="password" class="form-control" placeholder="Password" required />
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Add
+          </button>
+        </div>
+    </form>
+  </div>
+
+<div class="card bg-secondary mt-4 shadow border-0">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-dark table-hover text-center mb-0">
+        <thead>
+          <tr>
+            <th>Teacher ID</th>
+            <th>Teacher Name</th>
+            <th>Username</th>
+            <th>Assigned Class</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for teacher in teachers %}
+            <tr>
+              <td>{{ teacher.0 }}</td>
+              <td><i class="bi bi-person-fill me-1"></i>{{ teacher.1 }}</td>
+              <td><span class="text-info">{{ teacher.1 }}</span></td>
+              <td>
+                {% if teacher.2 and teacher.2 != 'Not Assigned' %}
+                  <span class="badge bg-success">{{ teacher.2 }}</span>
+                {% else %}
+                  <span class="badge bg-secondary">Not Assigned</span>
+                {% endif %}
+              </td>
+              <td>
+                <a href="/edit_teacher/{{ teacher.0 }}" class="btn btn-warning btn-sm" title="Edit"><i class="bi bi-pencil"></i></a>
+                <form action="/delete_teacher/{{ teacher.0 }}" method="POST" class="d-inline">
+                  <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this teacher?')" title="Delete"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+</div>
+{% endblock %}

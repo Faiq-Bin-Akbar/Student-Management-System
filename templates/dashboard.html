@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  DASHBOARD
+{% endblock %}
+
+{% block content %}
+  <!-- Main -->
+
+  <div>
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">
+        <i class="bi bi-speedometer2"></i>
+
+        Dashboard
+      </h2>
+
+      <p class="text-secondary">
+        Welcome,
+
+        <span class="text-white fw-bold">{{ username }}</span>
+      </p>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card bg-primary text-white shadow h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-people-fill display-3"></i>
+
+            <h5 class="mt-3">Total Students</h5>
+
+            <h1>{{ total_students }}</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card bg-success text-white shadow h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-check-circle-fill display-3"></i>
+
+            <h5 class="mt-3">Passed Students</h5>
+
+            <h1>{{ passed_students }}</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card bg-danger text-white shadow h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-x-circle-fill display-3"></i>
+
+            <h5 class="mt-3">Failed Students</h5>
+
+            <h1>{{ failed_students }}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="card bg-secondary border-0 shadow-lg mt-5">
+      <div class="card-header bg-dark">
+        <h4 class="mb-0">
+          <i class="bi bi-lightning-fill"></i>
+
+          Quick Actions
+        </h4>
+      </div>
+
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4 d-grid">
+            <a href="/" class="btn btn-primary btn-lg">
+              <i class="bi bi-person-plus-fill"></i>
+
+              Add Student
+            </a>
+          </div>
+
+          <div class="col-md-4 d-grid">
+            <a href="/students" class="btn btn-success btn-lg">
+              <i class="bi bi-table"></i>
+
+              View Students
+            </a>
+          </div>
+
+          <div class="col-md-4 d-grid">
+            <a href="/logout" class="btn btn-danger btn-lg">
+              <i class="bi bi-box-arrow-right"></i>
+
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

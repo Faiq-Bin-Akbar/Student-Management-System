@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Student Result Management System
+{% endblock %}
+
+{% block content %}
+  <!-- Back Button -->
+  <div class="mb-3 no-print">
+    <a href="javascript:history.back()" class="btn btn-outline-light btn-back"><i class="bi bi-arrow-left"></i> Back</a>
+  </div>
+
+  <div class="row justify-content-center align-items-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card bg-secondary border-0 shadow-lg rounded-4">
+        <div class="card-header bg-primary text-center rounded-top-4">
+          <h3 class="mb-0 fw-bold">
+            <i class="bi bi-person-plus-fill"></i>
+            Add New Student
+          </h3>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="text-center mb-3">
+            <h5>
+              Welcome,
+              <strong class="text-info">{{ username }}</strong>
+            </h5>
+            <p class="text-light-emphasis mb-0">Enter student details and save the result record</p>
+          </div>
+
+          <form method="POST">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" name="student_name" class="form-control" placeholder="Enter Student Name" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Roll Number</label>
+                <input type="text" name="roll_number" class="form-control" placeholder="Enter Roll Number" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">English</label>
+                <input type="number" name="english" class="form-control" min="0" max="100" placeholder="0-100" required />
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Math</label>
+                <input type="number" name="math" class="form-control" min="0" max="100" placeholder="0-100" required />
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Science</label>
+                <input type="number" name="science" class="form-control" min="0" max="100" placeholder="0-100" required />
+              </div>
+            </div>
+
+            <div class="d-grid mt-3">
+              <button class="btn btn-success btn-lg">
+                <i class="bi bi-floppy-fill"></i>
+                Save Student
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

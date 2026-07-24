@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Edit Class
+{% endblock %}
+
+{% block content %}
+
+<!-- Back Button -->
+<div class="mb-3">
+  <a href="/classes" class="btn btn-outline-light btn-back">
+    <i class="bi bi-arrow-left"></i> Back to Classes
+  </a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card bg-secondary shadow border-0">
+      <div class="card-header bg-warning">
+        <h3 class="text-center mb-0">Edit Class</h3>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Class Name</label>
+            <input type="text" name="class_name" class="form-control" value="{{ class_data.class_name }}" required />
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Assign Teacher</label>
+            <select name="teacher_id" class="form-select">
+              <option value="">No Teacher Assigned</option>
+              {% for teacher in teachers %}
+                <option value="{{ teacher.id }}" {% if teacher.id == current_teacher_id %}selected{% endif %}>
+                  {{ teacher.username }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          
+          <div class="d-grid">
+            <button class="btn btn-warning btn-lg">
+              <i class="bi bi-floppy-fill"></i> Update Class
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

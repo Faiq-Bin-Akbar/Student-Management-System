@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Admin Dashboard
+{% endblock %}
+
+{% block content %}
+  <div class="container py-4">
+    <h2 class="mb-4">
+      <i class="bi bi-speedometer2"></i>
+      Admin Dashboard
+    </h2>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="card bg-primary text-white shadow h-100">
+          <div class="card-body text-center py-4">
+            <i class="bi bi-people-fill display-5 mb-3"></i>
+            <h5>Total Teachers</h5>
+            <h2>{{ total_teachers }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="card bg-success text-white shadow h-100">
+          <div class="card-body text-center py-4">
+            <i class="bi bi-building display-5 mb-3"></i>
+            <h5>Total Classes</h5>
+            <h2>{{ total_classes }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="card bg-warning text-dark shadow h-100">
+          <div class="card-body text-center py-4">
+            <i class="bi bi-people display-5 mb-3"></i>
+            <h5>Total Students</h5>
+            <h2>{{ total_students }}</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row g-4">
+      <!-- Manage Teachers - NOW FIRST -->
+      <div class="col-lg-4">
+        <a href="/teachers" class="btn btn-primary btn-lg w-100 py-3">
+          <i class="bi bi-person-badge"></i>
+          Manage Teachers
+        </a>
+      </div>
+
+      <!-- Manage Classes - NOW SECOND -->
+      <div class="col-lg-4">
+        <a href="/classes" class="btn btn-success btn-lg w-100 py-3">
+          <i class="bi bi-building"></i>
+          Manage Classes
+        </a>
+      </div>
+
+      <!-- Assign Classes - NOW THIRD -->
+      <div class="col-lg-4">
+        <a href="/assign" class="btn btn-warning btn-lg w-100 py-3">
+          <i class="bi bi-diagram-3"></i>
+          Assign Classes
+        </a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

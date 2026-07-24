@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      {% block title %}
+        Student Management System
+      {% endblock %}
+    </title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- QRCode.js -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+    <style>
+      /* Ensure navbar stays on top */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1050;
+      }
+      
+      /* Add padding to body to prevent content from hiding behind navbar */
+      body {
+        padding-top: 0;
+      }
+      
+      /* Make main content take full height */
+      .main-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      
+      .content-wrapper {
+        flex: 1 0 auto;
+      }
+      
+      .footer-wrapper {
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+
+  <body class="bg-dark text-light">
+    <div class="main-wrapper">
+      <!-- ================= NAVBAR (STICKY) ================= -->
+      <nav class="navbar navbar-expand-lg navbar-dark bg-black shadow sticky-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold fs-4" href="/">
+            <i class="bi bi-mortarboard-fill"></i>
+            Student MS
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"><span class="navbar-toggler-icon"></span></button>
+
+          <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+              {% if session.get('username') %}
+                {% if session.role == 'admin' %}
+                  <li class="nav-item">
+                    <a class="nav-link" href="/admin">
+                      <i class="bi bi-speedometer2"></i>
+                      Admin
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/classes">
+                      <i class="bi bi-building"></i>
+                      Classes
+                    </a>
+                  </li>
+                {% else %}
+                  <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">
+                      <i class="bi bi-speedometer2"></i>
+                      Dashboard
+                    </a>
+                  </li>
+                {% endif %}
+
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                    <i class="bi bi-person-circle"></i>
+                    {{ session.username }}
+                  </a>
+
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item text-danger" href="/logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              {% else %}
+                <li class="nav-item">
+                  <a class="nav-link" href="/login">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Login
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="/register">
+                    <i class="bi bi-person-plus-fill"></i>
+                    Register
+                  </a>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <div class="content-wrapper">
+        <main class="container py-3">
+          <!-- FLASH MESSAGES -->
+          {% with messages=get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show shadow" role="alert">
+                  <i class="bi bi-info-circle-fill"></i>
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}
+
+          {% endblock %}
+        </main>
+      </div>
+
+      <!-- ================= FOOTER ================= -->
+      <div class="footer-wrapper">
+        <footer class="bg-black text-center text-secondary py-2">
+          <div class="container">
+            <h6 class="mb-1">
+              <i class="bi bi-mortarboard-fill"></i>
+              Student Result Management System
+            </h6>
+            <small>Built with Flask & Bootstrap 5</small>
+            <br />
+            <small>&copy; 2026 All Rights Reserved</small>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}
+
+    {% endblock %}
+  </body>
+</html>

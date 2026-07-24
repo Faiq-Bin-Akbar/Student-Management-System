@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Edit Teacher
+{% endblock %}
+
+{% block content %}
+
+<!-- Back Button -->
+<div class="mb-3">
+  <a href="/teachers" class="btn btn-outline-light btn-back">
+    <i class="bi bi-arrow-left"></i> Back to Teachers
+  </a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card bg-secondary shadow border-0">
+      <div class="card-header bg-warning">
+        <h3 class="text-center mb-0">Edit Teacher</h3>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" value="{{ teacher.username }}" required />
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">New Password (leave blank to keep current)</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter new password or leave blank" />
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Assign Class</label>
+            <select name="class_id" class="form-select">
+              <option value="">No Class Assigned</option>
+              {% for class in all_classes %}
+                <option value="{{ class.id }}" {% if current_class_id == class.id %}selected{% endif %}>
+                  {{ class.class_name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          
+          <div class="d-grid">
+            <button class="btn btn-warning btn-lg">
+              <i class="bi bi-floppy-fill"></i> Update Teacher
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

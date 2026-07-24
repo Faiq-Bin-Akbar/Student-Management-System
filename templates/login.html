@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Login
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-lg-5 col-md-7">
+      <div class="card bg-secondary border-0 shadow-lg">
+        <div class="card-header bg-primary text-center">
+          <h2 class="mb-0">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login
+          </h2>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="text-center mb-3">
+            <i class="bi bi-person-circle display-3 text-warning"></i>
+            <h5 class="mt-2">Welcome Back</h5>
+            <p class="text-light-emphasis small">Login to access the Student Management System</p>
+          </div>
+
+          <form method="POST" action="/login">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                <input type="text" name="username" class="form-control" placeholder="Enter your username" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required />
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button class="btn btn-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login
+              </button>
+            </div>
+          </form>
+
+          <hr class="my-3" />
+
+          <div class="text-center">
+            <p class="mb-1 small">
+              Don't have an account?
+              <a href="/register" class="text-info text-decoration-none">Register Here</a>
+            </p>
+            <p class="mb-0 small">
+              <a href="/forgot_password" class="text-warning text-decoration-none">
+                <i class="bi bi-key-fill"></i>
+                Forgot Password?
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

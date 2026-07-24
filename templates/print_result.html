@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Print Result
+{% endblock %}
+
+{% block content %}
+  <!-- Back Button - not printed -->
+  <div class="mb-3 no-print">
+    <a href="javascript:history.back()" class="btn btn-outline-light btn-back"><i class="bi bi-arrow-left"></i> Back</a>
+  </div>
+
+  <div class="row justify-content-center no-print mb-4">
+    <div class="col-lg-8">
+      <div class="card bg-secondary border-0 shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+          <h2 class="mb-0">
+            <i class="bi bi-printer-fill"></i>
+            Print Result Card
+          </h2>
+        </div>
+        <div class="card-body text-center">
+          <button onclick="window.print()" class="btn btn-success btn-lg me-2">
+            <i class="bi bi-printer-fill"></i>
+            Print Result
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRINT RESULT CARD ===== -->
+  <div class="result-container" id="resultCard">
+    <div class="result-inner" style="background: white; color: black; padding: 40px; border-radius: 10px; max-width: 800px; margin: 0 auto;">
+      <!-- School Header -->
+      <div class="report-header" style="text-align: center; border-bottom: 3px solid #1a472a; padding-bottom: 20px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+          <div style="font-size: 48px; color: #1a472a;">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <div>
+            <h2 style="margin: 0; color: #1a472a;">Springfield Institute</h2>
+            <p style="margin: 0; font-size: 12px;">123 Education Lane, Knowledge City, KC 10001</p>
+            <p style="margin: 0; font-size: 12px;">Phone: (555) 123-4567 | Email: info@springfield.edu</p>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          <h3 style="color: #1a472a; border: 2px solid #1a472a; display: inline-block; padding: 5px 30px; border-radius: 5px;">ACADEMIC RESULT CARD</h3>
+        </div>
+      </div>
+
+      <!-- Student Information -->
+      <div style="margin-bottom: 20px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr>
+            <td style="padding: 8px; font-weight: bold; width: 15%;">Student Name:</td>
+            <td style="padding: 8px; width: 35%;">
+              <strong>{{ student.student_name }}</strong>
+            </td>
+            <td style="padding: 8px; font-weight: bold; width: 15%;">Roll Number:</td>
+            <td style="padding: 8px; width: 35%;">
+              <strong>{{ student.roll_number }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold;">Class:</td>
+            <td style="padding: 8px;">
+              <strong>{{ class_name }}</strong>
+            </td>
+            <td style="padding: 8px; font-weight: bold;">Teacher:</td>
+            <td style="padding: 8px;">
+              <strong>{{ teacher_name }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold;">Date:</td>
+            <td style="padding: 8px;">
+              <strong>{{ today_date }}</strong>
+            </td>
+            <td style="padding: 8px; font-weight: bold;">Status:</td>
+            <td style="padding: 8px;">
+              {% if student.Status == 'Pass' %}
+                <strong style="color: #28a745;">✅ PASS</strong>
+              {% else %}
+                <strong style="color: #dc3545;">❌ FAIL</strong>
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Marks Table -->
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+        <thead>
+          <tr style="background-color: #1a472a; color: white;">
+            <th style="padding: 10px; text-align: center; border: 1px solid #ddd;">Subject</th>
+            <th style="padding: 10px; text-align: center; border: 1px solid #ddd;">Max Marks</th>
+            <th style="padding: 10px; text-align: center; border: 1px solid #ddd;">Obtained</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">English</td>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">100</td>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">{{ student.English }}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">Mathematics</td>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">100</td>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">{{ student.Math }}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">Science</td>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">100</td>
+            <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">{{ student.Science }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Summary -->
+      <table style="width: 60%; margin: 0 auto 20px; border-collapse: collapse; font-size: 14px;">
+        <tr>
+          <td style="padding: 8px; font-weight: bold;">Total Marks</td>
+          <td style="padding: 8px; text-align: center;">
+            <strong>300</strong>
+          </td>
+        </tr>
+        <tr style="background-color: #f5f5f5;">
+          <td style="padding: 8px; font-weight: bold;">Obtained Marks</td>
+          <td style="padding: 8px; text-align: center;">
+            <strong>{{ student.Total }}</strong>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 8px; font-weight: bold;">Percentage</td>
+          <td style="padding: 8px; text-align: center;">
+            <strong>{{ student.Percentage }}%</strong>
+          </td>
+        </tr>
+        <tr style="background-color: #f5f5f5;">
+          <td style="padding: 8px; font-weight: bold;">Grade</td>
+          <td style="padding: 8px; text-align: center;">
+            <strong>
+              {% if student.Grade == 'A' %}
+                A - Excellent
+              {% elif student.Grade == 'B' %}
+                B - Very Good
+              {% elif student.Grade == 'C' %}
+                C - Good
+              {% elif student.Grade == 'D' %}
+                D - Satisfactory
+              {% else %}
+                F - Needs Improvement
+              {% endif %}
+            </strong>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 8px; font-weight: bold;">Result</td>
+          <td style="padding: 8px; text-align: center;">
+            {% if student.Status == 'Pass' %}
+              <strong style="color: #28a745;">✅ PASSED</strong>
+            {% else %}
+              <strong style="color: #dc3545;">❌ FAILED</strong>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+
+      <!-- Signatures -->
+      <div style="display: flex; justify-content: space-around; margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+        <div style="text-align: center;">
+          <div style="width: 150px; border-top: 2px solid #000; margin-top: 30px;"></div>
+          <p style="margin: 5px 0; font-size: 12px;">Class Teacher</p>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 150px; border-top: 2px solid #000; margin-top: 30px;"></div>
+          <p style="margin: 5px 0; font-size: 12px;">Principal</p>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 150px; border-top: 2px solid #000; margin-top: 30px;"></div>
+          <p style="margin: 5px 0; font-size: 12px;">Parent / Guardian</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div style="text-align: center; margin-top: 30px; padding-top: 15px; border-top: 2px solid #ddd; font-size: 11px; color: #666;">
+        <p style="margin: 0;">This is a computer-generated document. It is valid without signature.</p>
+        <p style="margin: 0;">
+          &copy; {% if today_date %}
+            {{ today_date[:4] }}
+          {% else %}
+            2026
+          {% endif %}Springfield Institute. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .result-container {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .result-inner {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 20px !important;
+      }
+      body {
+        background: white !important;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Optional: Add QR code if needed
+    })
+  </script>
+{% endblock %}

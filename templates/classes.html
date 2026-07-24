@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Manage Classes
+{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a href="/admin" class="btn btn-outline-light btn-back"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+      <i class="bi bi-building"></i>
+      Manage Classes
+    </h2>
+  </div>
+
+  <div class="card bg-secondary shadow border-0">
+    <div class="card-body">
+      <form method="POST">
+        <div class="row">
+          <div class="col-md-9">
+            <input type="text" name="class_name" class="form-control" placeholder="Enter Class Name" required />
+          </div>
+          <div class="col-md-3 d-grid">
+            <button class="btn btn-success">
+              <i class="bi bi-plus-circle"></i>
+              Add Class
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card bg-secondary shadow border-0 mt-4">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-dark table-hover text-center mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Class Name</th>
+              <th>Assigned Teacher(s)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if classes %}
+              {% for class in classes %}
+                <tr>
+                  <td>{{ class.id }}</td>
+                  <td>{{ class.name }}</td>
+                  <td>
+                    {% if class.teacher_names %}
+                      {% for teacher in class.teacher_names %}
+                        <span class="badge bg-info text-dark me-1" style="font-size: 0.85rem; padding: 5px 12px;"><i class="bi bi-person-fill me-1"></i>{{ teacher }}</span>
+                      {% endfor %}
+                    {% else %}
+                      <span class="badge bg-secondary" style="font-size: 0.85rem; padding: 5px 12px;">No Teacher Assigned</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <a href="/admin/class/{{ class.id }}/students" class="btn btn-info btn-sm" title="View Students"><i class="bi bi-people-fill"></i></a>
+                    <a href="/edit_class/{{ class.id }}" class="btn btn-warning btn-sm" title="Edit"><i class="bi bi-pencil"></i></a>
+                    <form action="/delete_class/{{ class.id }}" method="POST" class="d-inline">
+                      <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this class?')" title="Delete"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="4" class="text-center py-4">
+                  <i class="bi bi-exclamation-circle display-5"></i>
+                  <h5 class="mt-3">No Classes Found</h5>
+                  <p class="text-secondary mb-0">Add a class to see records here.</p>
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Edit Student
+{% endblock %}
+
+{% block content %}
+  <!-- Back Button -->
+  <div class="mb-3 no-print">
+    <a href="javascript:history.back()" class="btn btn-outline-light btn-back"><i class="bi bi-arrow-left"></i> Back</a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card bg-secondary border-0 shadow-lg my-4">
+        <div class="card-header bg-warning text-dark">
+          <h3 class="mb-0 text-center">
+            <i class="bi bi-pencil-square"></i>
+            Edit Student
+          </h3>
+        </div>
+
+        <div class="card-body">
+          <form method="POST">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" name="student_name" class="form-control" value="{{ student.student_name }}" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Roll Number</label>
+                <input type="text" name="roll_number" class="form-control" value="{{ student.roll_number }}" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">English</label>
+                <input type="number" name="english" class="form-control" value="{{ student.English }}" min="0" max="100" required />
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Math</label>
+                <input type="number" name="math" class="form-control" value="{{ student.Math }}" min="0" max="100" required />
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Science</label>
+                <input type="number" name="science" class="form-control" value="{{ student.Science }}" min="0" max="100" required />
+              </div>
+            </div>
+
+            <div class="row mt-4 g-3">
+              <div class="col-md-6 d-grid">
+                <button class="btn btn-warning btn-lg">
+                  <i class="bi bi-floppy-fill"></i>
+                  Update Student
+                </button>
+              </div>
+
+              <div class="col-md-6 d-grid">
+                <a href="javascript:history.back()" class="btn btn-secondary btn-lg">
+                  <i class="bi bi-arrow-left-circle-fill"></i>
+                  Cancel
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
